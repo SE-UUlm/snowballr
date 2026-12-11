@@ -53,7 +53,7 @@ services:
                 condition: service_healthy
 
     frontend:
-        image: ghcr.io/se-uulm/snowballr-frontend:latest-dev
+        image: ghcr.io/se-uulm/snowballr-frontend:0.1.0
         env_file: frontend.env
         networks:
             - snowballr-network

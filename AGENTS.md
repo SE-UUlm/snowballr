@@ -75,7 +75,7 @@ page.
 
 - **System overview:** Browser → Caddy → frontend / gRPC-web proxy → backend → PostgreSQL; Caddy also
   routes `/docs/*` to the backend's `/grpc-docs/*` (wiki/Architecture.md, wiki/Contributing.md#routing).
-- **Two parallel stacks:** `production` (tagged backend version, stable) and `development` (`latest-dev` backend and
+- **Two parallel stacks:** `production` (tagged frontend and backend versions, stable) and `development` (`latest-dev` backend and
   frontend, may be unstable) are defined in `compose.yaml` via profiles.
 - **Networks:** `snowballr-network` is internal-only; `snowballr-host` is used by `caddy` (external clients) and the
   `backend` (host email server). See wiki/Contributing.md#networks.
@@ -84,9 +84,9 @@ page.
 - **Database purge:** every deployment deletes the deployed profile's database (`${WORK_DIR}/database` or
   `${WORK_DIR}/database-development`) because there is no data migration yet, and reloads Caddy afterwards
   (`deploy.yml`, wiki/Contributing.md#deployment).
-- **Backend version pin:** the `backend` service in `compose.yaml` pins a specific version
-  (`ghcr.io/se-uulm/snowballr-backend:<version>`). When releasing a new SnowballR version, this pin must be updated
-  (wiki/Contributing.md#release-procedure).
+- **Version pins:** the `frontend` and `backend` services in `compose.yaml` pin specific versions
+  (`ghcr.io/se-uulm/snowballr-frontend:<version>`, `ghcr.io/se-uulm/snowballr-backend:<version>`). When releasing a new
+  SnowballR version, these pins must be updated (wiki/Contributing.md#release-procedure).
 
 ## Required environment variables (for deployment)
 
