@@ -67,7 +67,7 @@ At the moment, we distinguish two deployments.
 
 - **Production deployment** (`deploy-prod.yml`): The production version of the **SnowballR** application is deployed
 whenever a new version of the application is released in this repository by creating a new tag.
-The production version uses the latest version of the frontend, and the specific, tagged version of the backend.
+The production version uses the specific, tagged versions of the frontend and the backend.
 - **Development deployment** (`deploy-dev.yml`): The deployment of the development version is performed nightly or
 manually. It always uses the latest version of the frontend as well as backend.
 
@@ -180,8 +180,6 @@ or general changes, document the changes in a changelog (following the guideline
 [Common Changelog](https://common-changelog.org/)), tag the code in Git and a release will be automatically created and
 published.
 
-> **Note:** At the moment the [Frontend](https://github.com/SE-UUlm/snowballr-frontend) is not versioned.
-
 ### Release Procedure
 
 When a new version should be released, follow these steps:
@@ -224,7 +222,8 @@ When a new version should be released, follow these steps:
 7. Then the CI automatically creates a new release.
 
 When a new version of the entire **SnowballR** web application should be released, ensure that the deployment
-configuration in the _compose.yaml_ for the production backend references the desired backend version / tag.
+configuration in the _compose.yaml_ for the production frontend and backend references the desired frontend and
+backend version / tag. Both versions must use the same API version.
 The deployment of the new application to the production server is performed automatically after tagging the new
 version of the **SnowballR** application.
 
