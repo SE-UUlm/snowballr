@@ -20,7 +20,9 @@ jobs:
               with:
                   markdownlint-config-path: markdownlint.json
                   source-branch: main
-                  ignore-links: "https://deepwiki.com/*,https://dl.acm.org/doi/*"
+                  # TODO: remove the production docs link (snowballr.informatik.uni-ulm.de/docs/*) once v0.2.0 is
+                  # deployed: production runs backend 0.1.0 until then, which does not serve the API docs (502)
+                  ignore-links: "https://deepwiki.com/*,https://dl.acm.org/doi/*,https://snowballr.informatik.uni-ulm.de/docs/*"
                   ignore-paths: "AGENTS.md,CLAUDE.md"
 
     publish-wiki:
