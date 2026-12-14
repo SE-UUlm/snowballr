@@ -14,7 +14,7 @@ services:
             start_interval: 2s
 
     backend:
-        image: ghcr.io/se-uulm/snowballr-backend:0.1.0 # update to v<major>.<minor>.<patch> when using the next backend version and remove this comment
+        image: ghcr.io/se-uulm/snowballr-backend:0.3.0
         env_file: backend.env
         volumes:
             - ./plugins-prod:/app/plugins
