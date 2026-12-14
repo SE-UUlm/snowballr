@@ -99,6 +99,13 @@ The deployment setup requires the following environment variables:
 The `backend` / `backend-development` service relies on the `database` / `database-development` service (PostgreSQL)
 for permanent data storage. All database files are stored under `${WORK_DIR}/database` or
 `${WORK_DIR}/database-development`, respectively.
+
+> **Warning:** Since the backend does not support data migration yet, every deployment purges the database of the
+> deployed profile before starting it: the deployment workflow removes the profile's containers and deletes
+> `${WORK_DIR}/database` or `${WORK_DIR}/database-development`. All production data is lost on every release, and all
+> development data on every nightly deployment and every push to `main`.
+> After starting the containers, the workflow reloads the Caddy configuration, since Caddy does not pick up a changed
+> _Caddyfile_ by itself.
 The database services are not exposed publicly and cannot be accessed directly by external PostgreSQL clients.
 The `*-development` services are used for development as they always use the latest version of the backend
 and frontend and must not be stable and contain testing data.
