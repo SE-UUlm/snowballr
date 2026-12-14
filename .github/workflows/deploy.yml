@@ -39,11 +39,35 @@ jobs:
                   key: ${{ secrets.SSH_PRIVATE_KEY }}
                   envs: WORK_DIR,PROD_DOMAIN,DEV_DOMAIN
                   script: |
-                      cd $WORK_DIR
+                      set -eu
+                      cd "$WORK_DIR"
+                      PROFILE="${{ inputs.profile }}"
 
                       # GHCR Login
                       echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
+                      # Purge the profile's database before every deployment, since the backend has no data migration
+                      # yet. The database is a bind mount, so `docker compose down -v` would not remove it.
+                      case "$PROFILE" in
+                          production) DATABASE_DIR=database ;;
+                          development) DATABASE_DIR=database-development ;;
+                          *) echo "Unknown profile '$PROFILE'"; exit 1 ;;
+                      esac
+                      # Only the profile's own services: services without a profile (caddy) serve both deployments
+                      SERVICES=$(docker compose --profile "$PROFILE" config --services \
+                          | grep -vxF "$(docker compose config --services)")
+                      if [ -z "$SERVICES" ]; then echo "No services found for profile '$PROFILE'"; exit 1; fi
+                      echo "Removing services of '$PROFILE' deployment: $(echo $SERVICES)"
+                      docker compose --profile "$PROFILE" rm --stop --force $SERVICES
+                      echo "Purging database files in '$WORK_DIR/$DATABASE_DIR'"
+                      # The files belong to the postgres user of the container, so delete them from within a container
+                      docker run --rm -v "$WORK_DIR:/work" alpine:3 rm -rf "/work/$DATABASE_DIR"
+
                       # Start containers
-                      echo "Starting '${{ inputs.profile }}' deployment"
-                      docker compose --profile "${{ inputs.profile }}" up -d --pull always --remove-orphans
+                      echo "Starting '$PROFILE' deployment"
+                      docker compose --profile "$PROFILE" up -d --pull always --remove-orphans
+
+                      # Caddy does not pick up a changed Caddyfile by itself, and compose does not recreate the container
+                      # for it, so reload the configuration explicitly
+                      echo "Reloading Caddy configuration"
+                      docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile

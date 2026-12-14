@@ -81,6 +81,9 @@ page.
   `backend` (host email server). See wiki/Contributing.md#networks.
 - **Deployment trigger:** development deploys nightly at 05:00 and on every push to `main`; production deploys on
   pushing a `v*.*.*` tag (`deploy-dev.yml`, `deploy-prod.yml`).
+- **Database purge:** every deployment deletes the deployed profile's database (`${WORK_DIR}/database` or
+  `${WORK_DIR}/database-development`) because there is no data migration yet, and reloads Caddy afterwards
+  (`deploy.yml`, wiki/Contributing.md#deployment).
 - **Backend version pin:** the `backend` service in `compose.yaml` pins a specific version
   (`ghcr.io/se-uulm/snowballr-backend:<version>`). When releasing a new SnowballR version, this pin must be updated
   (wiki/Contributing.md#release-procedure).
