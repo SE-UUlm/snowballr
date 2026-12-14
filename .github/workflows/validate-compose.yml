@@ -1,0 +1,42 @@
+name: Validate Compose
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+    workflow_dispatch:
+
+jobs:
+    check-images:
+        name: Check Compose File and Images
+        runs-on: ubuntu-latest
+        env:
+            # Placeholders: compose.yaml requires these to be set, but their values do not matter here
+            PROD_DOMAIN: prod.example.com
+            DEV_DOMAIN: dev.example.com
+            WORK_DIR: /tmp/snowballr
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+
+            - name: Validate compose file
+              # --no-env-resolution: the *.env files only exist on the deployment server
+              run: docker compose --profile production --profile development config --quiet --no-env-resolution
+
+            - name: Check that all images exist in their registries
+              run: |
+                  # Services with a `build` section are built during deployment and have no registry image
+                  images=$(docker compose --profile production --profile development config --no-env-resolution --format json \
+                      | jq -r '.services[] | select(.build == null) | .image' | sort -u)
+
+                  missing=0
+                  while read -r image; do
+                      if docker manifest inspect "$image" > /dev/null 2>&1; then
+                          echo "Found: $image"
+                      else
+                          echo "::error file=compose.yaml::Image not found in its registry: $image"
+                          missing=1
+                      fi
+                  done <<< "$images"
+                  exit "$missing"
