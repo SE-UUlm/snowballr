@@ -16,7 +16,8 @@ page.
 - SnowballR Backend: https://github.com/SE-UUlm/snowballr-backend
 - SnowballR Frontend: https://github.com/SE-UUlm/snowballr-frontend
 - SnowballR CI: https://github.com/SE-UUlm/snowballr-ci
-- SnowballR Mock Backend: https://github.com/SE-UUlm/snowballr-mock-backend
+- SnowballR Mock Backend (archived, replaced by the real backend for development and E2E tests):
+  https://github.com/SE-UUlm/snowballr-mock-backend
 - SnowballR Backend (legacy): https://github.com/SE-UUlm/snowballr-backend-old
 
 ### Canonical documentation and what each covers
@@ -38,7 +39,7 @@ page.
 │   ├── Architecture.md
 │   ├── Contributing.md         # contains the canonical release procedure for all repos
 │   ├── Processes.md
-│   ├── _Sidebar.md / _Footer.md
+│   ├── _Sidebar.md / _Footer.md # the footer is also published by the other repos' wikis
 │   └── assets/                 # diagrams referenced by wiki pages
 ├── images/                     # project logos used in READMEs
 ├── compose.yaml                # production + development deployment stack
@@ -133,14 +134,6 @@ See wiki/Contributing.md#deployment for details.
 - **Diagrams:** Source diagrams in `SnowballR Diagrams.drawio`; export updated PNGs/SVGs into `wiki/assets/` when changed.
 - **No application code** lives here, so there is no Kotlin/TS lint or test setup in this repo.
 
-## Issues
-
-- Use `.github/ISSUE_TEMPLATE` (when present) to pick the right template.
-
-## PRs
-
-- Use `.github/pull_request_template.md` (when present) for required sections.
-
 ## Git and CI conventions
 
 - PRs to `main` must keep a linear history (`.github/workflows/git_conventions.yml`, via snowballr-ci's
@@ -148,7 +141,6 @@ See wiki/Contributing.md#deployment for details.
 - Use merge commits when merging an approved PR — see wiki/Contributing.md#workflow.
 - CI runs markdown lint, deploy (on schedule / push / tag), wiki publish, and release (`.github/workflows`).
 
-## Conventional commits
+## Issues, PRs and commits
 
-Commit messages follow Conventional Commits with a short type prefix and optional scope. Common types in this repo
-include: feat, fix, refactor, docs, chore, ci. Use lowercase types and keep the subject imperative and concise.
+Follow the [contribution workflow and conventions](wiki/Contributing.md#contribution-workflow--conventions).
